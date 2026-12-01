@@ -16,7 +16,7 @@ export default function Toast({ toast, onDismiss }) {
       aria-live="polite"
     >
       <span className="toast-icon" aria-hidden="true">
-        {toast.type === "error" ? "!" : "✓"}
+        {toast.type === "error" ? "!" : toast.type === "info" ? "i" : "✓"}
       </span>
       <span>{toast.message}</span>
       <button
