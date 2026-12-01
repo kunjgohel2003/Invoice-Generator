@@ -233,19 +233,21 @@ export default function InvoiceDetail({
       const printWidth = pdfWidth - marginX * 2; // 194mm
       const printHeight = pdfHeight - marginY * 2 - 6; // leave room for page number
 
-      // Places a canvas on the current PDF page, shrinking only if too tall
+      // Places a canvas on the current PDF page, preserving full width where possible
       const addCanvasToPage = (canvas) => {
         let w = printWidth;
         let h = (canvas.height * w) / canvas.width;
+        let x = marginX;
         if (h > printHeight) {
           const ratio = printHeight / h;
           w = w * ratio;
           h = printHeight;
+          x = marginX + (printWidth - w) / 2;
         }
         pdf.addImage(
           canvas.toDataURL("image/png"),
           "PNG",
-          marginX,
+          x,
           marginY,
           w,
           h,
@@ -254,20 +256,13 @@ export default function InvoiceDetail({
         );
       };
 
-      if (!isMultiPage) {
-        // --- 1 PAGE INVOICE ---
-        const canvas = await renderCard();
-        addCanvasToPage(canvas);
-      } else {
-        // --- MULTI-PAGE: mirrors the print layout exactly ---
-        // Page 1: stripe + header + parties + full items table
+      const renderTwoPages = async () => {
         const page1Canvas = await renderCard((card) => {
           card.querySelector(".preview-summary-wrapper")?.remove();
           card.querySelector(".note")?.remove();
         });
         addCanvasToPage(page1Canvas);
 
-        // Page 2: summary card + thank-you note (in its own bordered card)
         const page2Canvas = await renderCard((card) => {
           card.querySelector(".paid-corner-ribbon-wrapper")?.remove();
           card.querySelector(".preview-top-stripe")?.remove();
@@ -278,7 +273,6 @@ export default function InvoiceDetail({
         pdf.addPage();
         addCanvasToPage(page2Canvas);
 
-        // Page numbers, bottom right
         for (let p = 1; p <= 2; p++) {
           pdf.setPage(p);
           pdf.setFont("helvetica", "normal");
@@ -288,6 +282,20 @@ export default function InvoiceDetail({
             align: "right",
           });
         }
+      };
+
+      if (!isMultiPage) {
+        // --- 1 PAGE INVOICE (or auto-split if taller than printHeight to keep full width) ---
+        const canvas = await renderCard();
+        const naturalHeightMm = (canvas.height * printWidth) / canvas.width;
+        if (naturalHeightMm > printHeight) {
+          await renderTwoPages();
+        } else {
+          addCanvasToPage(canvas);
+        }
+      } else {
+        // --- MULTI-PAGE: mirrors the print layout exactly ---
+        await renderTwoPages();
       }
 
       const safeId = (invoice.id || "invoice").replace(/[^a-zA-Z0-9-_]/g, "_");
