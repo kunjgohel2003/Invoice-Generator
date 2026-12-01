@@ -149,6 +149,9 @@ export default function History({
       setIsExportingPdf(true);
       setExportProgress("Preparing...");
       onNotify?.("Preparing combined PDF of all invoices...", "info");
+      await new Promise((resolve) =>
+        requestAnimationFrame(() => requestAnimationFrame(resolve)),
+      );
 
       const result = await exportAllInvoicesToPdf(
         invoices,

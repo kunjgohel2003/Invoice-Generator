@@ -1,6 +1,6 @@
 import { jsPDF } from "jspdf";
 import html2canvas from "html2canvas";
-import { money, formatIndianNumber } from "../components/InvoiceTable.jsx";
+import { money, moneyExact, formatIndianNumber } from "../components/InvoiceTable.jsx";
 
 /**
  * Formats a date string into a user-friendly display date (e.g. "23 Sep 2026").

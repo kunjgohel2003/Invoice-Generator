@@ -254,6 +254,9 @@ function AppRoutes({
             onDelete={() => confirmDelete(selected)}
             onDeleteSingle={(id) => confirmDelete([id])}
             onStatusChange={updateStatus}
+            onBack={() => navigate("/")}
+            currentUser={currentUser}
+            onNotify={notify}
           />
         }
       />
