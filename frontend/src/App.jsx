@@ -33,6 +33,19 @@ function ScrollToTop() {
   return null;
 }
 
+function InvoiceLoadingState({ label = "Loading invoice..." }) {
+  return (
+    <div className="invoices-loading-state detail-loading" role="status" aria-live="polite">
+      <div className="loading-orbit" aria-hidden="true">
+        <span className="loading-ring loading-ring-outer" />
+        <span className="loading-ring loading-ring-inner" />
+      </div>
+      <h3>{label}</h3>
+      <p>Fetching your invoice records from the server</p>
+    </div>
+  );
+}
+
 // Handles the form page for both Create and Edit modes via URL :id
 function CreateInvoiceRoute({ invoices, saveInvoice, notify, currentUser, isLoadingInvoices }) {
   const { id } = useParams();
@@ -43,7 +56,7 @@ function CreateInvoiceRoute({ invoices, saveInvoice, notify, currentUser, isLoad
     : null;
 
   if (id && !editingInvoice && isLoadingInvoices) {
-    return <div className="detail-loading">Loading invoice...</div>;
+    return <InvoiceLoadingState label="Loading invoice..." />;
   }
 
   const formKey = editingInvoice
@@ -76,7 +89,7 @@ function InvoiceDetailRoute({ invoices, onDelete, notify, onStatusChange, isLoad
 
   if (!invoice) {
     if (isLoadingInvoices) {
-      return <div className="detail-loading">Loading invoice...</div>;
+      return <InvoiceLoadingState label="Loading invoice..." />;
     }
     return <Navigate to="/history" replace />;
   }
@@ -198,6 +211,7 @@ function AppRoutes({
         element={
           <Dashboard
             invoices={invoices}
+            isLoading={isLoadingInvoices}
             currentUser={currentUser}
             onCreate={() => navigate("/create")}
             onOpen={(invoice) => navigate(`/invoice/${invoice.id}`)}
@@ -247,6 +261,7 @@ function AppRoutes({
         element={
           <History
             invoices={invoices}
+            isLoading={isLoadingInvoices}
             selected={selected}
             onSelect={setSelected}
             onOpen={(invoice) => navigate(`/invoice/${invoice.id}`)}

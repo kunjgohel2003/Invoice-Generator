@@ -16,6 +16,7 @@ import { exportAllInvoicesToPdf } from "../utils/pdfExport";
 
 export default function History({
   invoices,
+  isLoading = false,
   selected,
   onSelect,
   onDelete,
@@ -360,6 +361,7 @@ export default function History({
       <div className="table-card">
         <InvoiceTable
           invoices={filteredInvoices}
+          isLoading={isLoading}
           selectable
           selected={selected}
           onSelect={onSelect}

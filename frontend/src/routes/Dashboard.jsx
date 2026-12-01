@@ -10,6 +10,7 @@ import {
 
 export default function Dashboard({
   invoices,
+  isLoading = false,
   currentUser,
   onCreate,
   onOpen,
@@ -111,6 +112,7 @@ export default function Dashboard({
       <div className="table-card">
         <InvoiceTable
           invoices={invoices.slice(0, 3)}
+          isLoading={isLoading}
           onOpen={onOpen}
           onEdit={onEdit}
         />

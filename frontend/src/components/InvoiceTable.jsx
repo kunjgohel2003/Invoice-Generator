@@ -200,6 +200,7 @@ function StatusBadge({ invoice, onStatusChange, isLastRow = false }) {
 
 export default function InvoiceTable({
   invoices,
+  isLoading = false,
   selectable = false,
   selected = [],
   onSelect,
@@ -220,6 +221,19 @@ export default function InvoiceTable({
       onSelect([...selected, id]);
     }
   };
+
+  if (isLoading && !invoices.length) {
+    return (
+      <div className="invoices-loading-state" role="status" aria-live="polite">
+        <div className="loading-orbit" aria-hidden="true">
+          <span className="loading-ring loading-ring-outer" />
+          <span className="loading-ring loading-ring-inner" />
+        </div>
+        <h3>Loading invoices...</h3>
+        <p>Fetching your invoice records from the server</p>
+      </div>
+    );
+  }
 
   if (!invoices.length) {
     return (
