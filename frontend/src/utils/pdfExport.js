@@ -432,65 +432,26 @@ export async function exportAllInvoicesToPdf(
   const marginX = 8;
   const marginY = 8;
   const printWidth = pdfWidth - marginX * 2; // 194mm
-  const printHeight = pdfHeight - marginY * 2 - 6; // Leave margin at bottom for page numbering
+  const printHeight = pdfHeight - marginY * 2 - 8; // Leave margin at bottom for page numbering
 
   const addCanvasToPage = (canvas) => {
     let w = printWidth;
     let h = (canvas.height * w) / canvas.width;
-    let x = marginX;
     if (h > printHeight) {
       const ratio = printHeight / h;
       w = w * ratio;
       h = printHeight;
-      x = marginX + (printWidth - w) / 2;
     }
     pdf.addImage(
       canvas.toDataURL("image/png"),
       "PNG",
-      x,
+      marginX,
       marginY,
       w,
       h,
       undefined,
       "FAST"
     );
-  };
-
-  const renderSplitTwoPages = async (card, invId, isPaid) => {
-    // Page 1: stripe + head + parties + items table
-    currentPageIndex++;
-    if (currentPageIndex > 1) {
-      pdf.addPage();
-    }
-    const page1Node = card.cloneNode(true);
-    page1Node.querySelector(".preview-summary-wrapper")?.remove();
-    page1Node.querySelector(".note")?.remove();
-    const canvas1 = await renderCardToCanvas(page1Node, isPaid);
-    addCanvasToPage(canvas1);
-    pageEntries.push({
-      pageNum: currentPageIndex,
-      invoiceId: invId,
-      pageInInvoice: 1,
-      totalInInvoice: 2,
-    });
-
-    // Page 2: summary card + thank-you note
-    currentPageIndex++;
-    pdf.addPage();
-    const page2Node = card.cloneNode(true);
-    page2Node.querySelector(".paid-corner-ribbon-wrapper")?.remove();
-    page2Node.querySelector(".preview-top-stripe")?.remove();
-    page2Node.querySelector(".preview-head")?.remove();
-    page2Node.querySelector(".parties")?.remove();
-    page2Node.querySelector(".preview-table-scroll")?.remove();
-    const canvas2 = await renderCardToCanvas(page2Node, isPaid);
-    addCanvasToPage(canvas2);
-    pageEntries.push({
-      pageNum: currentPageIndex,
-      invoiceId: invId,
-      pageInInvoice: 2,
-      totalInInvoice: 2,
-    });
   };
 
   const pageEntries = [];
@@ -515,27 +476,53 @@ export async function exportAllInvoicesToPdf(
     );
 
     if (!isMultiPage) {
-      const canvas = await renderCardToCanvas(card, isPaid);
-      const naturalHeightMm = (canvas.height * printWidth) / canvas.width;
-
-      if (naturalHeightMm > printHeight) {
-        // Auto-split onto 2 full-width pages so width never shrinks compared to other pages
-        await renderSplitTwoPages(card, invId, isPaid);
-      } else {
-        currentPageIndex++;
-        if (currentPageIndex > 1) {
-          pdf.addPage();
-        }
-        addCanvasToPage(canvas);
-        pageEntries.push({
-          pageNum: currentPageIndex,
-          invoiceId: invId,
-          pageInInvoice: 1,
-          totalInInvoice: 1,
-        });
+      currentPageIndex++;
+      if (currentPageIndex > 1) {
+        pdf.addPage();
       }
+      const canvas = await renderCardToCanvas(card, isPaid);
+      addCanvasToPage(canvas);
+      pageEntries.push({
+        pageNum: currentPageIndex,
+        invoiceId: invId,
+        pageInInvoice: 1,
+        totalInInvoice: 1,
+      });
     } else {
-      await renderSplitTwoPages(card, invId, isPaid);
+      // Page 1: stripe + head + parties + items table
+      currentPageIndex++;
+      if (currentPageIndex > 1) {
+        pdf.addPage();
+      }
+      const page1Node = card.cloneNode(true);
+      page1Node.querySelector(".preview-summary-wrapper")?.remove();
+      page1Node.querySelector(".note")?.remove();
+      const canvas1 = await renderCardToCanvas(page1Node, isPaid);
+      addCanvasToPage(canvas1);
+      pageEntries.push({
+        pageNum: currentPageIndex,
+        invoiceId: invId,
+        pageInInvoice: 1,
+        totalInInvoice: 2,
+      });
+
+      // Page 2: summary card + thank-you note
+      currentPageIndex++;
+      pdf.addPage();
+      const page2Node = card.cloneNode(true);
+      page2Node.querySelector(".paid-corner-ribbon-wrapper")?.remove();
+      page2Node.querySelector(".preview-top-stripe")?.remove();
+      page2Node.querySelector(".preview-head")?.remove();
+      page2Node.querySelector(".parties")?.remove();
+      page2Node.querySelector(".preview-table-scroll")?.remove();
+      const canvas2 = await renderCardToCanvas(page2Node, isPaid);
+      addCanvasToPage(canvas2);
+      pageEntries.push({
+        pageNum: currentPageIndex,
+        invoiceId: invId,
+        pageInInvoice: 2,
+        totalInInvoice: 2,
+      });
     }
   }
 
