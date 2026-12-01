@@ -113,6 +113,9 @@ export default function InvoiceDetail({
     try {
       setIsDownloading(true);
       onNotify?.("Generating PDF...", "info");
+      await new Promise((resolve) =>
+        requestAnimationFrame(() => requestAnimationFrame(resolve)),
+      );
 
       const element = previewRef.current;
 
