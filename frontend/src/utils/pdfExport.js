@@ -131,7 +131,10 @@ export function buildInvoiceDomNode(invoice, logoSrc = "/logo.png", index = 0) {
   const isPaid = (invoice?.status || "").toLowerCase() === "paid";
 
   const card = document.createElement("article");
-  card.className = "invoice-preview download-pdf-mode-preview";
+  card.className =
+    items.length >= 5 && items.length <= 6
+      ? "invoice-preview download-pdf-mode-preview pdf-compact-fit"
+      : "invoice-preview download-pdf-mode-preview";
   card.style.width = "734px";
   card.style.maxWidth = "734px";
   card.style.boxSizing = "border-box";
@@ -331,7 +334,7 @@ export function buildInvoiceDomNode(invoice, logoSrc = "/logo.png", index = 0) {
 
   return {
     card,
-    isMultiPage: items.length >= 6,
+    isMultiPage: items.length > 6,
     isPaid,
     itemsCount: items.length,
     invoiceId: invoice?.id || "invoice",
@@ -403,7 +406,7 @@ async function renderCardToCanvas(cardNode, isPaid) {
 /**
  * Exports all given invoices as a single combined PDF document.
  * Every invoice is rendered in full official PDF format.
- * Multi-item invoices (>= 6 items) span 2 pages, while standard invoices occupy 1 page.
+ * Multi-item invoices (> 6 items) span 2 pages, while invoices with 6 or fewer items fit on 1 page.
  *
  * @param {Array<Object>} invoices - Array of invoice objects to export
  * @param {string} [username="user"] - Logged-in username for file naming
