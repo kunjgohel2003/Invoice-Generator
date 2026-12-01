@@ -302,30 +302,13 @@ export default function Auth({ onLoginSuccess, initialMode = "signin" }) {
     setForgotSubmitting(true);
 
     try {
-      const res = await fetch("/api/users/reset-password", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          username: forgotUsername,
-          hintAnswer: answer,
-          newPassword: forgotNewPassword,
-        }),
+      await authApi.resetPassword({
+        username: forgotUsername,
+        hintAnswer: answer,
+        newPassword: forgotNewPassword,
       });
 
-      const data = await res.json();
       setForgotSubmitting(false);
-
-      if (!res.ok) {
-        const errMsg = data.error || "Failed to reset password. Please check your answer.";
-        setForgotError(errMsg);
-        if (errMsg.toLowerCase().includes("answer")) {
-          forgotAnswerInputRef.current?.focus();
-        } else {
-          forgotPwInputRef.current?.focus();
-        }
-        return;
-      }
-
       setForgotSuccess("Password reset successfully! You can now sign in.");
 
       setTimeout(() => {
@@ -337,7 +320,14 @@ export default function Auth({ onLoginSuccess, initialMode = "signin" }) {
       }, 1500);
     } catch (err) {
       setForgotSubmitting(false);
-      setForgotError("Failed to connect to server. Please try again.");
+      const errMsg =
+        err.message || "Failed to reset password. Please check your answer.";
+      setForgotError(errMsg);
+      if (errMsg.toLowerCase().includes("answer")) {
+        forgotAnswerInputRef.current?.focus();
+      } else {
+        forgotPwInputRef.current?.focus();
+      }
     }
   };
 
