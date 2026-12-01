@@ -483,6 +483,8 @@ export default function Auth({ onLoginSuccess, initialMode = "signin" }) {
                     ref={usernameInputRef}
                     type="text"
                     id="auth-username-input"
+                    name="username"
+                    autoComplete="username"
                     className="auth-pill-input"
                     placeholder="Username"
                     value={username}
@@ -540,6 +542,8 @@ export default function Auth({ onLoginSuccess, initialMode = "signin" }) {
                     ref={passwordInputRef}
                     type={showPassword ? "text" : "password"}
                     id="auth-password-input"
+                    name="password"
+                    autoComplete={mode === "signin" ? "current-password" : "new-password"}
                     className="auth-pill-input"
                     placeholder="Password"
                     value={password}
@@ -925,6 +929,8 @@ export default function Auth({ onLoginSuccess, initialMode = "signin" }) {
                   <input
                     ref={forgotUsernameInputRef}
                     type="text"
+                    name="username"
+                    autoComplete="username"
                     className="auth-pill-input"
                     placeholder="Enter your username"
                     value={forgotUsername}
@@ -951,6 +957,16 @@ export default function Auth({ onLoginSuccess, initialMode = "signin" }) {
             {/* Step 2: Answer Security Question & Enter New Password */}
             {forgotStep === 2 && (
               <form onSubmit={handleForgotReset} className="forgot-modal-form">
+                <input
+                  type="text"
+                  name="username"
+                  autoComplete="username"
+                  value={forgotUsername}
+                  readOnly
+                  hidden
+                  aria-hidden="true"
+                  tabIndex={-1}
+                />
                 {/* User's Hint Question Prompt */}
                 <div className="forgot-question-prompt">
                   <span className="forgot-question-label">
@@ -1002,6 +1018,8 @@ export default function Auth({ onLoginSuccess, initialMode = "signin" }) {
                   <input
                     ref={forgotPwInputRef}
                     type={showForgotNewPassword ? "text" : "password"}
+                    name="newPassword"
+                    autoComplete="new-password"
                     className="auth-pill-input"
                     placeholder="Enter new password"
                     value={forgotNewPassword}

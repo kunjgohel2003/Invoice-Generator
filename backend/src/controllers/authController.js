@@ -128,42 +128,112 @@ export async function resetPassword(req, res, next) {
 
 export async function updateUsername(req, res, next) {
   try {
-    const currentUsername = String(req.body?.currentUsername || req.user?.username || "").trim().toLowerCase();
-    const newUsername = String(req.body?.newUsername || "").trim().toLowerCase();
+    const currentUsername = String(
+      req.body?.currentUsername || req.user?.username || ""
+    )
+      .trim()
+      .toLowerCase();
+    const newUsername = String(req.body?.newUsername || "")
+      .trim()
+      .toLowerCase();
+    const currentPassword =
+      req.body?.currentPassword !== undefined
+        ? String(req.body.currentPassword)
+        : undefined;
+    const newPassword =
+      req.body?.newPassword !== undefined
+        ? String(req.body.newPassword)
+        : undefined;
 
-    if (!currentUsername || !newUsername) {
-      return res.status(400).json({ error: "Current username and new username are required" });
+    if (!currentUsername) {
+      return res.status(400).json({ error: "Current username is required" });
     }
 
-    if (currentUsername === newUsername) {
-      return res.status(200).json({ success: true, username: newUsername });
+    if (!newUsername && newPassword === undefined) {
+      return res
+        .status(400)
+        .json({ error: "Please provide a new username or a new password" });
     }
 
-    const existing = await User.findOne({ username: newUsername });
-    if (existing) {
-      return res.status(409).json({ error: "This username is already taken. Please choose another." });
-    }
-
-    const user = await User.findOneAndUpdate(
-      { username: currentUsername },
-      { $set: { username: newUsername } },
-      { new: true }
-    );
-
+    const user = await User.findOne({ username: currentUsername });
     if (!user) {
       return res.status(404).json({ error: "User not found" });
     }
 
-    // Also update associated invoices
-    await (await import("../models/Invoice.js")).default.updateMany(
-      { username: currentUsername },
-      { $set: { username: newUsername } }
-    );
+    let updatedUsername = user.username;
+    const messages = [];
 
-    const token = generateToken({ id: user._id, username: user.username });
+    // 1. Handle Username Change
+    if (newUsername && newUsername !== currentUsername) {
+      const existing = await User.findOne({ username: newUsername });
+      if (existing) {
+        return res
+          .status(409)
+          .json({ error: "This username is already taken. Please choose another." });
+      }
+
+      user.username = newUsername;
+      updatedUsername = newUsername;
+
+      // Cascade username change across user's records
+      const [{ default: Invoice }, { default: Project }, { default: Task }] =
+        await Promise.all([
+          import("../models/Invoice.js"),
+          import("../models/Project.js"),
+          import("../models/Task.js"),
+        ]);
+
+      await Promise.all([
+        Invoice.updateMany(
+          { username: currentUsername },
+          { $set: { username: newUsername } }
+        ),
+        Project.updateMany(
+          { username: currentUsername },
+          { $set: { username: newUsername } }
+        ),
+        Task.updateMany(
+          { username: currentUsername },
+          { $set: { username: newUsername } }
+        ),
+      ]);
+
+      messages.push("Username updated successfully");
+    }
+
+    // 2. Handle Password Change
+    if (newPassword !== undefined) {
+      if (!currentPassword) {
+        return res.status(400).json({ error: "Current password is required" });
+      }
+
+      const isCurrentValid = await user.comparePassword(currentPassword);
+      if (!isCurrentValid) {
+        return res.status(401).json({ error: "Current password is incorrect" });
+      }
+
+      if (currentPassword === newPassword) {
+        return res.status(400).json({
+          error: "The current password and new password cannot be the same",
+        });
+      }
+
+      if (newPassword.length < 6) {
+        return res
+          .status(400)
+          .json({ error: "New password must be at least 6 characters" });
+      }
+
+      user.password = newPassword;
+      messages.push("Password updated successfully");
+    }
+
+    await user.save();
+
+    const token = generateToken({ id: user._id, username: updatedUsername });
     return res.status(200).json({
       success: true,
-      message: "Username updated successfully",
+      message: messages.join(" and ") || "Profile updated successfully",
       token,
       user: {
         username: user.username,

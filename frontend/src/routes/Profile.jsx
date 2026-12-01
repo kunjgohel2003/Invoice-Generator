@@ -112,12 +112,17 @@ export default function Profile({
     setPwError("");
     setPwSuccess("");
 
+    if (!currentPassword) {
+      setPwError("Please enter your current password");
+      return;
+    }
+
     if (!newPassword) {
       setPwError("Please enter a new password");
       return;
     }
 
-    if (currentPassword && currentPassword === newPassword) {
+    if (currentPassword === newPassword) {
       setPwError("The current password and new password cannot be the same");
       return;
     }
@@ -139,6 +144,8 @@ export default function Profile({
       setPwSuccess("Password updated successfully!");
       setCurrentPassword("");
       setNewPassword("");
+      setShowCurrentPw(false);
+      setShowNewPw(false);
       onNotify("Password updated successfully!");
     } else {
       setPwError(result.error || "Failed to update password");
@@ -258,6 +265,8 @@ export default function Profile({
                 <input
                   type="text"
                   id="new-username-input"
+                  name="username"
+                  autoComplete="username"
                   className="profile-input"
                   placeholder="Enter new username"
                   value={newUsername}
@@ -329,6 +338,16 @@ export default function Profile({
           </div>
 
           <form onSubmit={handleSavePassword} className="profile-form">
+            <input
+              type="text"
+              name="username"
+              autoComplete="username"
+              value={currentUser?.username || ""}
+              readOnly
+              hidden
+              aria-hidden="true"
+              tabIndex={-1}
+            />
             <div className="profile-field-group">
               <label htmlFor="current-pw-input">Current Password</label>
               <div className="profile-input-wrap">
@@ -338,6 +357,8 @@ export default function Profile({
                 <input
                   type={showCurrentPw ? "text" : "password"}
                   id="current-pw-input"
+                  name="currentPassword"
+                  autoComplete="current-password"
                   className="profile-input"
                   placeholder="Enter current password"
                   value={currentPassword}
@@ -345,6 +366,7 @@ export default function Profile({
                     setCurrentPassword(e.target.value);
                     setPwError("");
                   }}
+                  required
                 />
                 <button
                   type="button"
@@ -370,6 +392,8 @@ export default function Profile({
                 <input
                   type={showNewPw ? "text" : "password"}
                   id="new-pw-input"
+                  name="newPassword"
+                  autoComplete="new-password"
                   className="profile-input"
                   placeholder="Enter new password"
                   value={newPassword}
