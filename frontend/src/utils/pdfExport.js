@@ -432,20 +432,22 @@ export async function exportAllInvoicesToPdf(
   const marginX = 8;
   const marginY = 8;
   const printWidth = pdfWidth - marginX * 2; // 194mm
-  const printHeight = pdfHeight - marginY * 2 - 8; // Leave margin at bottom for page numbering
+  const printHeight = pdfHeight - marginY * 2 - 6; // 275mm: matches InvoiceDetail single-invoice PDF height
 
   const addCanvasToPage = (canvas) => {
     let w = printWidth;
     let h = (canvas.height * w) / canvas.width;
+    let x = marginX;
     if (h > printHeight) {
       const ratio = printHeight / h;
       w = w * ratio;
       h = printHeight;
+      x = marginX + (printWidth - w) / 2;
     }
     pdf.addImage(
       canvas.toDataURL("image/png"),
       "PNG",
-      marginX,
+      x,
       marginY,
       w,
       h,
