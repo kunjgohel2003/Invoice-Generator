@@ -94,8 +94,8 @@ export default function InvoiceDetail({
   const grandTotal = invoice.amount !== undefined ? invoice.amount : Math.round(exactTotal);
   const roundOff = invoice.roundOff !== undefined ? invoice.roundOff : Number((grandTotal - exactTotal).toFixed(2));
 
-  // Up to 6 items stay on 1 page; more than 6 items splits to 2 pages
-  const isMultiPage = items.length > 6;
+  // In A4 print, 6 or more items pushes the summary card to page 2
+  const isMultiPage = items.length >= 6;
   const totalPages = isMultiPage ? 2 : 1;
 
   const invoiceDateDisplay = formatDisplayDate(
@@ -129,9 +129,6 @@ export default function InvoiceDetail({
 
         const card = element.cloneNode(true);
         card.classList.add("download-pdf-mode-preview");
-        if (items.length >= 5 && items.length <= 6) {
-          card.classList.add("pdf-compact-fit");
-        }
         card.style.width = "734px";
         card.style.maxWidth = "734px";
         card.style.boxSizing = "border-box";
