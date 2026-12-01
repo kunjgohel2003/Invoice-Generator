@@ -1,152 +1,92 @@
-# InvoiceG — Modern Invoice Generator
+# InvoiceG — Modern Full-Stack Invoice & Task Management System
 
-A fast, responsive, and feature-rich invoice management web application built with **React**, **Vite**, and modern **Vanilla CSS**. Effortlessly create, edit, track, manage, and export professional invoices to PDF.
-
----
-
-## 🚀 Features
-
-- **⚡ Fast Invoice Creation & Editing**:
-  - Live calculations of subtotal, tax rates, and final amount.
-  - Multi-item support with dynamic row addition and removal.
-  - Auto-capitalization for client and vendor names (Title Case).
-  - Smart validation with toast notifications and automatic cursor redirect to required fields.
-  - Auto-generated sequential invoice numbers (e.g. `INV-2026-001`, `INV-2026-002`).
-
-- **📊 Interactive Dashboard**:
-  - Financial overview metrics: Total Invoiced, Paid Amount, and Pending Due.
-  - Quick action shortcuts to create or review invoices.
-  - Recent invoice activity feed.
-
-- **📜 Invoice History & Management**:
-  - Search and filter invoices by client name, invoice number, or status.
-  - Single and bulk selection for mass deletion with confirmation dialog.
-  - One-click status toggle between **Paid** and **Due**.
-
-- **📄 Detail View & PDF Export**:
-  - Clean, professional invoice preview matching standard billing formats.
-  - One-click PDF download powered by `jspdf` and `html2canvas`.
-  - Browser print-ready styling.
-
-- **💾 Dual-Layer Data Persistence**:
-  - **Local Storage**: Invoices and sequence numbers persist in browser `localStorage`.
-  - **Mock API Backend**: Built-in Vite middleware synchronizes changes to local `db.json` (`/api/invoices`).
+A production-ready full-stack application built with **React**, **Vite**, **Node.js**, **Express**, and **MongoDB (Mongoose)** with strict JWT-based authentication.
 
 ---
 
-## 🛠️ Tech Stack
-
-- **Framework & UI**: [React](https://react.dev/) (Hooks, Functional Components)
-- **Routing**: [React Router v6](https://reactrouter.com/)
-- **Build Tool**: [Vite](https://vitejs.dev/)
-- **Styling**: Vanilla CSS (CSS Variables, Flexbox/Grid, Responsive Layout)
-- **PDF Generation**: [jsPDF](https://github.com/parallax/jsPDF) & [html2canvas](https://html2canvas.hertzen.com/)
-- **Backend Mock**: Vite Development Server Middleware + `db.json`
-
----
-
-## 📁 Project Structure
+## 📁 Repository Structure
 
 ```text
 InvoiceGenerator/
-├── api/                     # Vite mock API middleware
-│   ├── index.js             # API plugin configuration
-│   └── routes/
-│       └── invoices.js      # CRUD handlers for /api/invoices
-├── public/                  # Static assets and icons
-├── src/
-│   ├── components/          # Reusable UI components
-│   │   ├── ConfirmDialog.jsx# Delete confirmation modal
-│   │   ├── Icons.jsx        # SVG icon library
-│   │   ├── InvoiceForm.jsx  # Invoice creation & edit form
-│   │   ├── InvoiceTable.jsx # Invoice tabular list & actions
-│   │   ├── Sidebar.jsx      # Navigation sidebar
-│   │   └── Toast.jsx        # Notification alert popups
-│   ├── data/
-│   │   └── invoices.js      # Default dataset & sequence generation logic
-│   ├── routes/              # Page views
-│   │   ├── Dashboard.jsx    # Metrics and quick links
-│   │   ├── History.jsx      # All invoices list & filtering
-│   │   └── InvoiceDetail.jsx# Full invoice view & PDF export
-│   ├── styles/              # Global styles and themes
-│   │   └── main.css         # Design system & responsive styles
-│   ├── App.jsx              # Main application router and state manager
-│   └── main.jsx             # React DOM entry point
-├── db.json                  # Local JSON database file
-├── index.html               # Main HTML entry file
-├── package.json             # Project dependencies and npm scripts
-├── vite.config.js           # Vite configuration & plugin mounts
-└── README.md                # Project documentation
+├── backend/                       # Node.js, Express & MongoDB REST API
+│   ├── src/
+│   │   ├── config/
+│   │   │   └── db.js              # Strict MongoDB connection (fail-fast on startup)
+│   │   ├── controllers/
+│   │   │   ├── authController.js  # User signup, login, password reset, account deletion
+│   │   │   ├── invoiceController.js # Scoped invoice CRUD operations
+│   │   │   └── projectController.js # Projects, tasks, and dashboard task metrics
+│   │   ├── middleware/
+│   │   │   ├── auth.js            # JWT verification & authorization middleware
+│   │   │   └── errorHandler.js    # Global error response handler
+│   │   ├── models/
+│   │   │   ├── User.js            # Mongoose schema with bcrypt hashing
+│   │   │   ├── Invoice.js         # Mongoose invoice schema (party, items, amount)
+│   │   │   ├── Project.js         # Project management model
+│   │   │   └── Task.js            # Task model (priority, status, dueDate)
+│   │   ├── routes/
+│   │   │   ├── authRoutes.js      # /api/users & /api/auth routes
+│   │   │   ├── invoiceRoutes.js   # /api/invoices routes
+│   │   │   └── projectRoutes.js   # /api/projects & /api/tasks routes
+│   │   ├── utils/
+│   │   │   └── jwt.js             # Token signing and verification helpers
+│   │   └── server.js              # Server entry point
+│   ├── .env                       # Environment configuration
+│   ├── .env.example               # Example environment template
+│   ├── .gitignore                 # Backend git ignore rules
+│   ├── package.json               # Backend dependencies (express, mongoose, bcryptjs, jsonwebtoken, etc.)
+│   └── README.md                  # Backend guide
+│
+├── frontend/                      # React & Vite Frontend
+│   ├── public/                    # Static assets & brand icons
+│   ├── src/
+│   │   ├── components/            # UI components (Sidebar, InvoiceTable, InvoiceForm, Toast, etc.)
+│   │   ├── data/                  # Invoice templates & sequence calculations
+│   │   ├── routes/                # Pages: Auth, Dashboard, History, InvoiceDetail, Profile
+│   │   ├── styles/                # Modular CSS design system & media queries
+│   │   ├── utils/                 # Client utilities (auth headers, PDF generator)
+│   │   ├── App.jsx                # Router, state manager & API connector
+│   │   └── main.jsx               # React DOM entry
+│   ├── index.html                 # Main HTML template
+│   ├── package.json               # Frontend dependencies & build scripts
+│   ├── vite.config.js             # Vite dev server with proxy to backend (/api -> localhost:5000)
+│   ├── .gitignore                 # Frontend git ignore rules
+│   └── README.md                  # Frontend guide
+│
+├── package.json                   # Root package configuration
+├── vite.config.js                 # Root Vite configuration with /api proxy
+├── .gitignore                     # Root git ignore
+└── README.md                      # Overall project documentation
 ```
 
 ---
 
-## 🏁 Getting Started
+## 🚀 Running the Application
 
-### Prerequisites
-
-Ensure you have [Node.js](https://nodejs.org/) (v16 or higher) and `npm` installed.
-
-### Installation
-
-1. Clone or download the repository to your local machine.
-2. Navigate into the project folder:
-   ```bash
-   cd InvoiceGenerator
-   ```
-3. Install dependencies:
-   ```bash
-   npm install
-   ```
-
-### Running Locally
-
-Start the Vite development server with mock API middleware:
-
+### 1. Start the Backend API (Terminal 1)
 ```bash
+cd backend
+npm install
 npm run dev
 ```
+- Server starts on `http://localhost:5000`
+- Strictly connects to MongoDB (`MONGODB_URI` in `backend/.env`)
 
-Open your browser and navigate to:
-```text
-http://localhost:5173
+### 2. Start the Frontend (Terminal 2)
+```bash
+cd frontend
+npm install
+npm run dev
 ```
+*(Or simply run `npm run dev` directly from the root)*
+- Application opens on `http://localhost:5173`
+- All `/api` requests are automatically proxied to `http://localhost:5000`
 
-### Production Build
+---
 
-To create an optimized production build:
-
+## 🧪 Testing & Production Build
+To create a production bundle:
 ```bash
 npm run build
 ```
-
-Preview the production build locally:
-
-```bash
-npm run preview
-```
-
----
-
-## 💡 Usage Guide
-
-1. **Create an Invoice**:
-   - Click **Create Invoice** from the sidebar or dashboard.
-   - Fill in From (Seller) and Billed To (Client) details.
-   - Add line items with unit price, quantity, and optional tax.
-   - Click **Save Invoice** to generate and view the final invoice.
-
-2. **Download PDF**:
-   - Navigate to the invoice detail page.
-   - Click **Download PDF** to export a formatted invoice document.
-
-3. **Update Status or Delete**:
-   - From the **History** page or invoice detail view, toggle status between **Paid** and **Due**.
-   - Select one or multiple invoices in History and click **Delete** to remove them.
-
----
-
-## 📄 License
-
-This project is open source and available under the [MIT License](LICENSE).
-#
+Builds cleanly with zero errors.
