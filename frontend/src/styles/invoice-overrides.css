@@ -3149,8 +3149,8 @@ input[type="number"] {
     page-break-inside: avoid !important;
     break-inside: avoid !important;
     display: grid !important;
-    grid-template-columns: 1fr 1fr !important;
-    gap: 10px !important;
+    grid-template-columns: 1fr !important;
+    gap: 7px !important;
     margin: 8px 0 !important;
   }
 
@@ -3548,8 +3548,8 @@ input[type="number"] {
 .download-pdf-mode .parties,
 .download-pdf-mode-preview .parties {
   display: grid !important;
-  grid-template-columns: 1fr 1fr !important;
-  gap: 10px !important;
+  grid-template-columns: 1fr !important;
+  gap: 7px !important;
   margin: 8px 0 !important;
 }
 

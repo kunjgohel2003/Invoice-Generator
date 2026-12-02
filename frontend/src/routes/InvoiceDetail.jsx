@@ -94,8 +94,8 @@ export default function InvoiceDetail({
   const grandTotal = invoice.amount !== undefined ? invoice.amount : Math.round(exactTotal);
   const roundOff = invoice.roundOff !== undefined ? invoice.roundOff : Number((grandTotal - exactTotal).toFixed(2));
 
-  // In A4 print with 2-column parties, 10 or more items pushes the summary card to page 2
-  const isMultiPage = items.length >= 10;
+  // In A4 print, 6 or more items pushes the summary card to page 2
+  const isMultiPage = items.length >= 6;
   const totalPages = isMultiPage ? 2 : 1;
 
   const invoiceDateDisplay = formatDisplayDate(
