@@ -9,5 +9,9 @@
     "build": "npm --prefix frontend run build",
     "preview": "npm --prefix frontend run preview",
     "install:all": "npm --prefix frontend install && npm --prefix backend install"
+  },
+  "dependencies": {
+    "dotenv": "^18.0.10",
+    "jsonwebtoken": "^9.0.3"
   }
 }
