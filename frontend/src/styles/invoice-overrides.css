@@ -1120,9 +1120,9 @@ input[type="number"] {
 
 .parties {
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 24px;
-  margin: 28px 0;
+  grid-template-columns: 1fr;
+  gap: 16px;
+  margin: 24px 0;
 }
 
 .party-card {
