@@ -1,43 +1,55 @@
-# Invoice Generator — Frontend
+# InvoiceG — Frontend
 
-Modern, responsive invoice generator built with **React**, **Vite**, and **Vanilla CSS**, communicating directly with the Express REST API and MongoDB backend.
+Modern, responsive invoice generator built with **React**, **Vite**, and **Vanilla CSS**, communicating with the Express REST API and MongoDB backend.
+
+---
 
 ## 📁 Architecture & File Structure
 
 ```text
 frontend/
-├── public/                     # Static assets and icons
+├── public/
+│   ├── favicon.svg               # SVG favicon
+│   └── logo.png                  # Brand logo
 ├── src/
-│   ├── components/             # Reusable UI components
-│   │   ├── ConfirmDialog.jsx   # Modal confirmation dialog
-│   │   ├── Icons.jsx           # SVG icon components
-│   │   ├── InvoiceForm.jsx     # Invoice creation & editing form
-│   │   ├── InvoiceTable.jsx    # Table, status badge dropdown, and item listings
-│   │   ├── Sidebar.jsx         # App navigation and user account card
-│   │   └── Toast.jsx           # Toast notification alerts
+│   ├── api/
+│   │   └── index.js              # REST API client (invoiceApi, authApi)
+│   ├── components/
+│   │   ├── ConfirmDialog.jsx     # Modal confirmation dialog
+│   │   ├── Icons.jsx             # SVG icon components
+│   │   ├── InvoiceForm.jsx       # Invoice creation & editing form
+│   │   ├── InvoiceTable.jsx      # Desktop table & mobile card list with status dropdown
+│   │   ├── Sidebar.jsx           # App navigation and user account card
+│   │   ├── Toast.jsx             # Toast notification alerts
+│   │   └── index.js              # Component barrel exports
 │   ├── data/
-│   │   └── invoices.js         # Invoice models & sequential ID generation logic
-│   ├── routes/                 # Main page views
-│   │   ├── Auth.jsx            # Sign In / Sign Up with security hint & recovery
-│   │   ├── Dashboard.jsx       # Overview metrics and recent activity
-│   │   ├── History.jsx         # Invoice list, search, status filter & bulk deletion
-│   │   ├── InvoiceDetail.jsx   # Detailed invoice preview and PDF export
-│   │   └── Profile.jsx         # Account settings (username, password, deletion)
-│   ├── styles/                 # Modular design system & media queries
-│   │   ├── app.css             # Base typography, layout, buttons, and shell
-│   │   ├── auth.css            # Auth view styling, animations, and inputs
-│   │   ├── invoice-overrides.css # Table, invoice card, and tablet/mobile rules
-│   │   └── profile.css         # Account settings and responsive layout
-│   ├── utils/                  # Client utility functions
-│   │   ├── auth.js             # Session management, JWT auth headers & password checks
-│   │   └── pdfExport.js        # PDF generation helpers via jsPDF & html2canvas
-│   ├── App.jsx                 # Main application state, routing, and REST API sync
-│   └── main.jsx                # React root mount entry
-├── index.html                  # HTML entry point
-├── package.json                # Frontend dependencies and npm scripts
-├── vite.config.js              # Vite config with backend proxy (/api -> http://localhost:5000)
-└── .gitignore                  # Git ignore rules for frontend
+│   │   └── invoices.js           # Invoice defaults & sequential ID helpers
+│   ├── routes/
+│   │   ├── Auth.jsx              # Sign In / Sign Up with security hint recovery
+│   │   ├── Dashboard.jsx         # Overview metrics and recent invoices
+│   │   ├── History.jsx           # Search, status filter, sort, delete & bulk PDF export
+│   │   ├── InvoiceDetail.jsx     # Invoice preview, Print & Download PDF
+│   │   ├── Profile.jsx           # Account settings (username, password, account deletion)
+│   │   └── index.js              # Route barrel exports
+│   ├── styles/
+│   │   ├── app.css               # Base typography, layout, buttons, and shell
+│   │   ├── auth.css              # Auth view styling and responsive layout
+│   │   ├── invoice-overrides.css # Invoice cards, table layout, @media print & PDF styles
+│   │   └── profile.css           # Profile page styling
+│   ├── utils/
+│   │   ├── auth.js               # JWT token/session storage, auth headers & password validation
+│   │   └── pdfExport.js          # Combined multi-invoice PDF export via jsPDF & html2canvas
+│   ├── App.jsx                   # Main application state, routing, and API sync
+│   └── main.jsx                  # React root mount entry
+├── .env.example                  # Environment template (VITE_API_URL)
+├── .gitignore                    # Frontend git ignore rules
+├── index.html                    # HTML entry point
+├── package.json                  # Dependencies (react, react-router-dom, jspdf, html2canvas)
+├── vercel.json                   # Vercel SPA rewrite configuration
+└── vite.config.js                # Vite config with /api proxy to http://localhost:5000
 ```
+
+---
 
 ## 🚀 Getting Started
 
@@ -47,13 +59,22 @@ cd frontend
 npm install
 ```
 
-### 2. Run Development Server
+### 2. Configure Environment (`.env`)
+Copy `.env.example` to `.env`:
+```env
+# Leave empty in local development to use Vite's /api proxy.
+# Set to your deployed backend origin in production (no trailing slash):
+VITE_API_URL=
+```
+
+### 3. Run Development Server
 ```bash
 npm run dev
 ```
-The Vite development server runs at `http://localhost:5173` and proxies all `/api` requests directly to `http://localhost:5000`.
+Runs at `http://localhost:5173` and proxies all `/api` requests to `http://localhost:5000`.
 
-### 3. Production Build
+### 4. Production Build & Preview
 ```bash
 npm run build
+npm run preview
 ```
