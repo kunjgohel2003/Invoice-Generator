@@ -1697,6 +1697,32 @@ input[type="number"] {
 /* ==========================================================================
    Table Row Action Buttons (Desktop & Tablet)
    ========================================================================== */
+.desktop-table-view .client {
+  max-width: 220px;
+  min-width: 0;
+}
+
+.desktop-table-view .client-name-wrap {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.desktop-table-view .client-name-wrap b {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.desktop-table-view .td-desc {
+  max-width: 220px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
 .desktop-table-view .td-id,
 .desktop-table-view .td-date,
 .desktop-table-view .td-amount {

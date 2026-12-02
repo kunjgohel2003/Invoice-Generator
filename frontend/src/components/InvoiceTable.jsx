@@ -50,13 +50,7 @@ export function formatIndianNumber(val, allowDecimal = true) {
   }
 }
 
-const clientNameLines = (name) =>
-  (name || "New customer").split(" ").reduce((lines, word, index) => {
-    const lineIndex = Math.floor(index / 2);
-    lines[lineIndex] =
-      `${lines[lineIndex] || ""}${lines[lineIndex] ? " " : ""}${word}`;
-    return lines;
-  }, []);
+const clientNameText = (name) => name || "New customer";
 
 export function getProductDescriptions(invoice) {
   if (
@@ -437,18 +431,13 @@ export default function InvoiceTable({
                   >
                     <span className="client-avatar">{invoice.initials}</span>
                     <span className="client-name-wrap">
-                      <b>
-                        {clientNameLines(invoice.client).map((line, index) => (
-                          <span className="client-name-line" key={line}>
-                            {index > 0 && <br />}
-                            {line}
-                          </span>
-                        ))}
-                      </b>
+                      <b>{clientNameText(invoice.client)}</b>
                     </span>
                   </div>
                 </td>
-                <td className="td-desc">{getProductDescriptions(invoice)}</td>
+                <td className="td-desc" title={getProductDescriptions(invoice)}>
+                  {getProductDescriptions(invoice)}
+                </td>
                 <td className="td-id">{invoice.id}</td>
                 <td className="td-date">{invoice.date}</td>
                 <td className="td-amount">{money(invoice.amount)}</td>
