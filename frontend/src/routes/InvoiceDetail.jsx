@@ -72,6 +72,7 @@ export default function InvoiceDetail({
     host.style.cssText =
       "position:fixed;left:-10000px;top:0;width:734px;visibility:hidden;pointer-events:none;";
     const clone = el.cloneNode(true);
+    clone.classList.remove("is-multipage-print");
     clone.classList.add("download-pdf-mode-preview");
     clone.style.width = "734px";
     clone.style.maxWidth = "734px";
@@ -332,6 +333,42 @@ export default function InvoiceDetail({
     }
   };
 
+  const renderSummaryAndNote = () => (
+    <>
+      {/* Subtotal, Tax and Grand Total Summary Card */}
+      <div className="preview-summary-wrapper">
+        <div className="preview-summary-card">
+          <div className="summary-line">
+            <span className="summary-label">Subtotal</span>
+            <span className="summary-value">{money(subtotal)}</span>
+          </div>
+          <div className="summary-line">
+            <span className="summary-label">Tax / GST</span>
+            <span className="summary-value">{money(totalTax)}</span>
+          </div>
+          {roundOff !== 0 && (
+            <div className="summary-line">
+              <span className="summary-label">Round Off</span>
+              <span className="summary-value">
+                {roundOff >= 0 ? `+${moneyExact(roundOff)}` : `-${moneyExact(Math.abs(roundOff))}`}
+              </span>
+            </div>
+          )}
+          <div className="summary-line summary-total-line">
+            <span className="summary-total-label">Total Due</span>
+            <b className="summary-total-value">{money(grandTotal)}</b>
+          </div>
+        </div>
+      </div>
+
+      <p className="note">
+        Thank you for choosing <strong>{invoice.from?.name || "our company"}</strong>.<br />
+        We appreciate your business and look forward to working with you
+        again.
+      </p>
+    </>
+  );
+
   return (
     <section className="page invoice-detail-page">
       {/* If multi-page, inject print styles and fixed print page counter */}
@@ -380,7 +417,10 @@ export default function InvoiceDetail({
         </div>
       </header>
 
-      <article className="invoice-preview" ref={previewRef}>
+      <article
+        className={`invoice-preview${isMultiPage ? " is-multipage-print" : ""}`}
+        ref={previewRef}
+      >
         {isPaid && (
           <div className="paid-corner-ribbon-wrapper" aria-label="Paid Invoice">
             <svg
@@ -585,37 +625,7 @@ export default function InvoiceDetail({
           </table>
         </div>
 
-        {/* Subtotal, Tax and Grand Total Summary Card */}
-        <div className="preview-summary-wrapper">
-          <div className="preview-summary-card">
-            <div className="summary-line">
-              <span className="summary-label">Subtotal</span>
-              <span className="summary-value">{money(subtotal)}</span>
-            </div>
-            <div className="summary-line">
-              <span className="summary-label">Tax / GST</span>
-              <span className="summary-value">{money(totalTax)}</span>
-            </div>
-            {roundOff !== 0 && (
-              <div className="summary-line">
-                <span className="summary-label">Round Off</span>
-                <span className="summary-value">
-                  {roundOff >= 0 ? `+${moneyExact(roundOff)}` : `-${moneyExact(Math.abs(roundOff))}`}
-                </span>
-              </div>
-            )}
-            <div className="summary-line summary-total-line">
-              <span className="summary-total-label">Total Due</span>
-              <b className="summary-total-value">{money(grandTotal)}</b>
-            </div>
-          </div>
-        </div>
-
-        <p className="note">
-          Thank you for choosing <strong>{invoice.from?.name || "our company"}</strong>.<br />
-          We appreciate your business and look forward to working with you
-          again.
-        </p>
+        {renderSummaryAndNote()}
 
         <div
           className="print-page-number"
@@ -623,6 +633,12 @@ export default function InvoiceDetail({
           id="print-page-counter"
         />
       </article>
+
+      {isMultiPage && (
+        <article className="invoice-preview print-only-card" aria-hidden="true">
+          {renderSummaryAndNote()}
+        </article>
+      )}
 
       {/* Floating/Bottom Action Bar */}
       <div className="detail-actions">

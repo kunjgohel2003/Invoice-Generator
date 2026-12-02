@@ -2858,7 +2858,8 @@ input[type="number"] {
 
 /* Print Page Numbering (Bottom Right - only when multi-page) */
 .print-fixed-page-counter,
-.print-page-number {
+.print-page-number,
+.print-only-card {
   display: none;
 }
 
@@ -2960,17 +2961,30 @@ input[type="number"] {
     box-shadow: none !important;
     background: #ffffff !important;
     position: relative !important;
-    overflow: visible !important;
+    overflow: hidden !important;
     display: block !important;
     box-sizing: border-box !important;
     width: 100% !important;
     min-height: 0 !important;
     height: auto !important;
     margin: 0 !important;
-    box-decoration-break: clone !important;
-    -webkit-box-decoration-break: clone !important;
     -webkit-print-color-adjust: exact !important;
     print-color-adjust: exact !important;
+  }
+
+  .invoice-preview.is-multipage-print .preview-summary-wrapper,
+  .invoice-preview.is-multipage-print .note {
+    display: none !important;
+  }
+
+  .invoice-preview.print-only-card {
+    display: block !important;
+    page-break-before: always !important;
+    break-before: page !important;
+  }
+
+  .invoice-preview.print-only-card .preview-summary-wrapper {
+    margin-top: 0 !important;
   }
 
   .preview-top-stripe {
