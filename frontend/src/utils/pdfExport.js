@@ -471,19 +471,21 @@ export async function exportAllInvoicesToPdf(
       message: `Rendering invoice ${invNum} of ${invoices.length} (#${invId})...`,
     });
 
-    const { card, isMultiPage, isPaid } = buildInvoiceDomNode(
+    const { card, isPaid } = buildInvoiceDomNode(
       inv,
       logoDataUrl,
       i
     );
 
-    if (!isMultiPage) {
+    const fullCanvas = await renderCardToCanvas(card, isPaid);
+    const fullPdfHeight = (fullCanvas.height * printWidth) / fullCanvas.width;
+
+    if (fullPdfHeight <= printHeight) {
       currentPageIndex++;
       if (currentPageIndex > 1) {
         pdf.addPage();
       }
-      const canvas = await renderCardToCanvas(card, isPaid);
-      addCanvasToPage(canvas);
+      addCanvasToPage(fullCanvas);
       pageEntries.push({
         pageNum: currentPageIndex,
         invoiceId: invId,

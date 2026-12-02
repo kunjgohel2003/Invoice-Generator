@@ -94,8 +94,8 @@ export default function InvoiceDetail({
   const grandTotal = invoice.amount !== undefined ? invoice.amount : Math.round(exactTotal);
   const roundOff = invoice.roundOff !== undefined ? invoice.roundOff : Number((grandTotal - exactTotal).toFixed(2));
 
-  // In A4 print, 6 or more items pushes the summary card to page 2
-  const isMultiPage = items.length >= 6;
+  // In A4 print with 2-column parties, 10 or more items pushes the summary card to page 2
+  const isMultiPage = items.length >= 10;
   const totalPages = isMultiPage ? 2 : 1;
 
   const invoiceDateDisplay = formatDisplayDate(
@@ -254,12 +254,15 @@ export default function InvoiceDetail({
         );
       };
 
-      if (!isMultiPage) {
+      const fullCanvas = await renderCard();
+      const fullPdfHeight = (fullCanvas.height * printWidth) / fullCanvas.width;
+      const singlePageMaxHeight = pdfHeight - marginY * 2;
+
+      if (fullPdfHeight <= singlePageMaxHeight) {
         // --- 1 PAGE INVOICE ---
-        const canvas = await renderCard();
-        addCanvasToPage(canvas);
+        addCanvasToPage(fullCanvas);
       } else {
-        // --- MULTI-PAGE: mirrors the print layout exactly ---
+        // --- MULTI-PAGE: mirrors the print layout when content exceeds 1 A4 page ---
         // Page 1: stripe + header + parties + full items table
         const page1Canvas = await renderCard((card) => {
           card.querySelector(".preview-summary-wrapper")?.remove();

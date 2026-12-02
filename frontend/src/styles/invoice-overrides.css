@@ -2896,15 +2896,16 @@ input[type="number"] {
   }
 
   html,
-  body {
+  body,
+  #root {
     width: 100% !important;
     height: auto !important;
-    min-height: 100% !important;
+    min-height: 0 !important;
     margin: 0 !important;
     padding: 0 !important;
     background: #ffffff !important;
     color: #0f172a !important;
-    font-size: 11pt;
+    font-size: 13.5px !important;
     overflow: visible !important;
     -webkit-print-color-adjust: exact !important;
     print-color-adjust: exact !important;
@@ -2928,7 +2929,7 @@ input[type="number"] {
     display: block !important;
     width: 100% !important;
     height: auto !important;
-    min-height: 100% !important;
+    min-height: auto !important;
     margin: 0 !important;
     padding: 0 !important;
     border: none !important;
@@ -2938,7 +2939,7 @@ input[type="number"] {
     max-width: none !important;
     width: 100% !important;
     height: auto !important;
-    min-height: 100% !important;
+    min-height: auto !important;
     padding: 0 !important;
     margin: 0 !important;
   }
@@ -2946,7 +2947,7 @@ input[type="number"] {
   .invoice-detail-page {
     width: 100% !important;
     height: auto !important;
-    min-height: 100% !important;
+    min-height: auto !important;
     padding: 0 !important;
     margin: 0 !important;
     display: block !important;
@@ -2955,32 +2956,28 @@ input[type="number"] {
   .invoice-preview {
     border: 1.5px solid #cbd5e1 !important;
     border-radius: 12px !important;
-    padding: 18px !important;
+    padding: 12px 18px !important;
     box-shadow: none !important;
     background: #ffffff !important;
     position: relative !important;
-    overflow: visible !important;
-    display: flex !important;
-    flex-direction: column !important;
-    justify-content: flex-start !important;
+    overflow: hidden !important;
+    display: block !important;
     box-sizing: border-box !important;
     width: 100% !important;
-    min-height: auto !important;
+    min-height: 0 !important;
     height: auto !important;
     margin: 0 !important;
     page-break-inside: avoid !important;
     break-inside: avoid !important;
     page-break-after: avoid !important;
     break-after: avoid !important;
-    box-decoration-break: clone !important;
-    -webkit-box-decoration-break: clone !important;
     -webkit-print-color-adjust: exact !important;
     print-color-adjust: exact !important;
   }
 
   .preview-top-stripe {
     height: 6px !important;
-    margin: -18px -18px 14px -18px !important;
+    margin: -12px -18px 8px -18px !important;
     width: calc(100% + 36px) !important;
     background: linear-gradient(
       90deg,
@@ -3001,8 +2998,8 @@ input[type="number"] {
     break-inside: avoid !important;
     display: flex !important;
     flex-direction: column !important;
-    gap: 10px !important;
-    padding-bottom: 12px !important;
+    gap: 6px !important;
+    padding-bottom: 8px !important;
     border-bottom: 1px solid #e2e8f0 !important;
   }
 
@@ -3152,9 +3149,9 @@ input[type="number"] {
     page-break-inside: avoid !important;
     break-inside: avoid !important;
     display: grid !important;
-    grid-template-columns: 1fr !important;
+    grid-template-columns: 1fr 1fr !important;
     gap: 10px !important;
-    margin: 12px 0 !important;
+    margin: 8px 0 !important;
   }
 
   .party-card.party-from,
@@ -3163,20 +3160,25 @@ input[type="number"] {
     border: 1.5px solid #dbeafe !important;
     border-left: 4px solid #2563eb !important;
     border-radius: 10px !important;
-    padding: 10px 14px !important;
+    padding: 7px 12px !important;
     page-break-inside: avoid !important;
     break-inside: avoid !important;
     -webkit-print-color-adjust: exact !important;
     print-color-adjust: exact !important;
   }
 
+  .party-card p {
+    line-height: 1.38 !important;
+    font-size: 12.5px !important;
+  }
+
   .party-card.party-from .party-role,
   .party-card.party-to .party-role {
     color: #2563eb !important;
-    font-size: 11px !important;
+    font-size: 10.5px !important;
     font-weight: 800 !important;
     letter-spacing: 0.06em !important;
-    margin-bottom: 8px !important;
+    margin-bottom: 3px !important;
     display: block !important;
     -webkit-print-color-adjust: exact !important;
     print-color-adjust: exact !important;
@@ -3188,7 +3190,7 @@ input[type="number"] {
   .party-city,
   .party-pincode {
     color: #0f172a !important;
-    font-size: 13px !important;
+    font-size: 12.5px !important;
     word-break: break-word !important;
     -webkit-print-color-adjust: exact !important;
     print-color-adjust: exact !important;
@@ -3205,7 +3207,7 @@ input[type="number"] {
     border: 1px solid #cbd5e1 !important;
     overflow: visible !important;
     border-radius: 8px !important;
-    margin: 10px 0 !important;
+    margin: 6px 0 !important;
     width: 100% !important;
     flex: none !important;
     height: auto !important;
@@ -3234,9 +3236,9 @@ input[type="number"] {
   .preview-items-table th {
     background: #1e3a8a !important;
     color: #ffffff !important;
-    font-size: 9.5pt !important;
+    font-size: 9pt !important;
     border: none !important;
-    padding: 9px 12px !important;
+    padding: 7px 12px !important;
     -webkit-print-color-adjust: exact !important;
     print-color-adjust: exact !important;
   }
@@ -3246,7 +3248,7 @@ input[type="number"] {
     min-width: 36px !important;
     max-width: 36px !important;
     text-align: center !important;
-    padding: 9px 4px !important;
+    padding: 7px 4px !important;
   }
 
   .preview-items-table tbody tr {
@@ -3263,8 +3265,8 @@ input[type="number"] {
 
   .preview-items-table td {
     border-bottom: 1px solid #e2e8f0 !important;
-    padding: 8px 12px !important;
-    font-size: 9.5pt !important;
+    padding: 5px 12px !important;
+    font-size: 9pt !important;
     color: #1e293b !important;
     height: auto !important;
   }
@@ -3275,7 +3277,7 @@ input[type="number"] {
     max-width: 36px !important;
     text-align: center !important;
     color: #475569 !important;
-    padding: 8px 4px !important;
+    padding: 5px 4px !important;
     font-weight: 700 !important;
   }
 
@@ -3288,7 +3290,7 @@ input[type="number"] {
   .item-desc-cell {
     height: auto !important;
     min-height: auto !important;
-    padding: 8px 12px !important;
+    padding: 5px 12px !important;
   }
 
   .status {
@@ -3298,7 +3300,7 @@ input[type="number"] {
   .preview-summary-wrapper {
     display: flex !important;
     justify-content: stretch !important;
-    margin-top: 16px !important;
+    margin-top: 8px !important;
     width: 100% !important;
     page-break-inside: avoid !important;
     break-inside: avoid !important;
@@ -3308,10 +3310,12 @@ input[type="number"] {
     background: #f8fafc !important;
     border: 1.5px solid #cbd5e1 !important;
     border-radius: 10px !important;
-    padding: 14px 20px !important;
+    padding: 9px 16px !important;
+    gap: 6px !important;
     width: 100% !important;
     max-width: 100% !important;
     box-sizing: border-box !important;
+    box-shadow: none !important;
     page-break-inside: avoid !important;
     break-inside: avoid !important;
     -webkit-print-color-adjust: exact !important;
@@ -3322,7 +3326,8 @@ input[type="number"] {
     background: #eff6ff !important;
     border: 1.5px solid #bfdbfe !important;
     border-radius: 8px !important;
-    padding: 10px 14px !important;
+    padding: 7px 12px !important;
+    margin-top: 2px !important;
     -webkit-print-color-adjust: exact !important;
     print-color-adjust: exact !important;
   }
@@ -3343,8 +3348,9 @@ input[type="number"] {
     border-left: 4px solid #16a34a !important;
     color: #166534 !important;
     border-radius: 8px !important;
-    padding: 10px 14px !important;
-    margin-top: 12px !important;
+    padding: 7px 12px !important;
+    margin-top: 8px !important;
+    line-height: 1.38 !important;
     page-break-inside: avoid !important;
     break-inside: avoid !important;
     -webkit-print-color-adjust: exact !important;
@@ -3542,8 +3548,8 @@ input[type="number"] {
 .download-pdf-mode .parties,
 .download-pdf-mode-preview .parties {
   display: grid !important;
-  grid-template-columns: 1fr !important;
-  gap: 7px !important;
+  grid-template-columns: 1fr 1fr !important;
+  gap: 10px !important;
   margin: 8px 0 !important;
 }
 
