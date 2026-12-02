@@ -1697,8 +1697,51 @@ input[type="number"] {
 /* ==========================================================================
    Table Row Action Buttons (Desktop & Tablet)
    ========================================================================== */
+.desktop-table-view {
+  overflow-x: hidden;
+}
+
+.desktop-table-view .invoice-table {
+  width: 100%;
+  table-layout: fixed;
+}
+
+.desktop-table-view .invoice-table th,
+.desktop-table-view .invoice-table td {
+  padding: 12px 10px;
+}
+
+.desktop-table-view .th-select,
+.desktop-table-view .td-select {
+  width: 42px;
+  padding-left: 14px;
+  padding-right: 6px;
+}
+
+.desktop-table-view .th-id {
+  width: 122px;
+}
+
+.desktop-table-view .th-date {
+  width: 104px;
+}
+
+.desktop-table-view .th-amount {
+  width: 100px;
+}
+
+.desktop-table-view .th-status {
+  width: 96px;
+}
+
+.desktop-table-view .th-actions,
+.desktop-table-view .td-actions {
+  width: 158px;
+  padding-right: 14px;
+}
+
 .desktop-table-view .client {
-  max-width: 220px;
+  max-width: 100%;
   min-width: 0;
 }
 
@@ -1717,7 +1760,6 @@ input[type="number"] {
 }
 
 .desktop-table-view .td-desc {
-  max-width: 220px;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -1727,6 +1769,8 @@ input[type="number"] {
 .desktop-table-view .td-date,
 .desktop-table-view .td-amount {
   white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 .th-actions,
@@ -1746,8 +1790,8 @@ input[type="number"] {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  padding: 7px 14px;
-  font-size: 13px;
+  padding: 6px 11px;
+  font-size: 12.5px;
   font-weight: 700;
   border-radius: 8px;
   min-height: 34px;

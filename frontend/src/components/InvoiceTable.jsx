@@ -390,12 +390,12 @@ export default function InvoiceTable({
                   />
                 </th>
               )}
-              <th>Client</th>
-              <th>Description / Product</th>
-              <th>Invoice</th>
-              <th>Issued</th>
-              <th>Amount</th>
-              <th>Status</th>
+              <th className="th-client">Client</th>
+              <th className="th-desc">Description / Product</th>
+              <th className="th-id">Invoice</th>
+              <th className="th-date">Issued</th>
+              <th className="th-amount">Amount</th>
+              <th className="th-status">Status</th>
               <th className="th-actions">
                 <span className="sr-only">Actions</span>
               </th>
