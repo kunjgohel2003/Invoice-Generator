@@ -34,12 +34,16 @@ export const invoiceApi = {
     return res.json();
   },
 
-  async delete(id) {
-    const res = await fetch(`${API_BASE}/api/invoices/${encodeURIComponent(id)}`, {
+  async delete(id, username) {
+    const query = username ? `?user=${encodeURIComponent(username)}` : "";
+    const res = await fetch(`${API_BASE}/api/invoices/${encodeURIComponent(id)}${query}`, {
       method: "DELETE",
       headers: getAuthHeaders(),
     });
-    if (!res.ok) throw new Error(`Failed to delete invoice ${id}`);
+    if (!res.ok) {
+      const data = await res.json().catch(() => ({}));
+      throw new Error(data?.error || `Failed to delete invoice ${id}`);
+    }
     return res.json();
   },
 };

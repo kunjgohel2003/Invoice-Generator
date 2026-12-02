@@ -380,7 +380,7 @@ export default function App() {
     try {
       const ids = invoices.map((i) => i.id);
       for (const id of ids) {
-        await invoiceApi.delete(id);
+        await invoiceApi.delete(id, currentUser.username);
       }
       setInvoices([]);
       setSelected([]);
@@ -402,17 +402,18 @@ export default function App() {
 
     try {
       for (const id of deleteIds) {
-        await invoiceApi.delete(id);
+        await invoiceApi.delete(id, currentUser.username);
       }
 
       setInvoices((current) =>
         current.filter((invoice) => !deleteIds.includes(invoice.id))
       );
       setSelected((prev) => prev.filter((id) => !deleteIds.includes(id)));
+      setDeleteIds([]);
       setConfirmOpen(false);
       notify("Deleted successfully");
     } catch (err) {
-      notify("Failed to delete invoice(s) from database", "error");
+      notify(err?.message || "Failed to delete invoice(s) from database", "error");
       console.error(err);
     }
   };

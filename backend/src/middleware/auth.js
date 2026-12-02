@@ -46,7 +46,9 @@ export function optionalAuth(req, res, next) {
     try {
       req.user = verifyToken(token);
     } catch (_) {}
-  } else {
+  }
+
+  if (!req.user) {
     const headerUsername = req.headers["x-user-username"] || req.query.user || req.query.username;
     if (headerUsername) {
       req.user = { username: String(headerUsername).trim().toLowerCase() };

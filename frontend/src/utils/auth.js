@@ -71,9 +71,13 @@ export function setAuthToken(token) {
  */
 export function getAuthHeaders() {
   const token = getAuthToken();
+  const currentUser = getCurrentUser();
   const headers = { "Content-Type": "application/json" };
   if (token) {
     headers["Authorization"] = `Bearer ${token}`;
+  }
+  if (currentUser?.username) {
+    headers["x-user-username"] = currentUser.username;
   }
   return headers;
 }
