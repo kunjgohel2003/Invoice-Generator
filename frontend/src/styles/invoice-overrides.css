@@ -1706,9 +1706,14 @@ input[type="number"] {
   table-layout: fixed;
 }
 
-.desktop-table-view .invoice-table th,
+.desktop-table-view .invoice-table th {
+  padding: 16px 10px;
+  font-size: 13px;
+  letter-spacing: 0.05em;
+}
+
 .desktop-table-view .invoice-table td {
-  padding: 12px 10px;
+  padding: 14px 10px;
 }
 
 .desktop-table-view .th-select,
