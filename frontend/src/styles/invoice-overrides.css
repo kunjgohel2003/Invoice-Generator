@@ -1719,15 +1719,15 @@ input[type="number"] {
 }
 
 .desktop-table-view .th-id {
-  width: 122px;
+  width: 134px;
 }
 
 .desktop-table-view .th-date {
-  width: 104px;
+  width: 114px;
 }
 
 .desktop-table-view .th-amount {
-  width: 100px;
+  width: 114px;
 }
 
 .desktop-table-view .th-status {
@@ -1736,8 +1736,10 @@ input[type="number"] {
 
 .desktop-table-view .th-actions,
 .desktop-table-view .td-actions {
-  width: 158px;
-  padding-right: 14px;
+  width: 180px;
+  padding-left: 8px;
+  padding-right: 16px;
+  text-align: right;
 }
 
 .desktop-table-view .client {
@@ -1769,8 +1771,6 @@ input[type="number"] {
 .desktop-table-view .td-date,
 .desktop-table-view .td-amount {
   white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
 }
 
 .th-actions,
@@ -1783,7 +1783,7 @@ input[type="number"] {
   display: inline-flex;
   align-items: center;
   justify-content: flex-end;
-  gap: 8px;
+  gap: 6px;
 }
 
 .table-actions-group .text-button {
