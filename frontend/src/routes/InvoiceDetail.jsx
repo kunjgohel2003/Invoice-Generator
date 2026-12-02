@@ -62,6 +62,31 @@ export default function InvoiceDetail({
 }) {
   const previewRef = useRef(null);
   const [isDownloading, setIsDownloading] = useState(false);
+  const [printTotalPages, setPrintTotalPages] = useState(1);
+
+  useEffect(() => {
+    const el = previewRef.current;
+    if (!invoice || !el) return;
+
+    const host = document.createElement("div");
+    host.style.cssText =
+      "position:fixed;left:-10000px;top:0;width:734px;visibility:hidden;pointer-events:none;";
+    const clone = el.cloneNode(true);
+    clone.classList.add("download-pdf-mode-preview");
+    clone.style.width = "734px";
+    clone.style.maxWidth = "734px";
+    clone.style.boxSizing = "border-box";
+    clone.style.margin = "0";
+    host.appendChild(clone);
+    document.body.appendChild(host);
+
+    const measuredHeight = clone.scrollHeight;
+    host.remove();
+
+    // A4 printable height at 96dpi with 8mm margins is ~1062px
+    const pages = measuredHeight > 1050 ? Math.max(2, Math.ceil(measuredHeight / 1040)) : 1;
+    setPrintTotalPages(pages);
+  }, [invoice]);
 
   if (!invoice) return null;
 
@@ -94,9 +119,9 @@ export default function InvoiceDetail({
   const grandTotal = invoice.amount !== undefined ? invoice.amount : Math.round(exactTotal);
   const roundOff = invoice.roundOff !== undefined ? invoice.roundOff : Number((grandTotal - exactTotal).toFixed(2));
 
-  // In A4 print, 6 or more items pushes the summary card to page 2
-  const isMultiPage = items.length >= 6;
-  const totalPages = isMultiPage ? 2 : 1;
+  // Show multi-page print counter only when rendered content actually exceeds 1 A4 page
+  const isMultiPage = printTotalPages > 1;
+  const totalPages = printTotalPages;
 
   const invoiceDateDisplay = formatDisplayDate(
     invoice.invoiceDate || invoice.date,
