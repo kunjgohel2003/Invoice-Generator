@@ -1697,6 +1697,12 @@ input[type="number"] {
 /* ==========================================================================
    Table Row Action Buttons (Desktop & Tablet)
    ========================================================================== */
+.desktop-table-view .td-id,
+.desktop-table-view .td-date,
+.desktop-table-view .td-amount {
+  white-space: nowrap;
+}
+
 .th-actions,
 .td-actions {
   text-align: right;
