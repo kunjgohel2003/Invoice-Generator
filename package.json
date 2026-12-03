@@ -11,6 +11,7 @@
     "install:all": "npm --prefix frontend install && npm --prefix backend install"
   },
   "dependencies": {
+    "@vercel/speed-insights": "^2.1.1",
     "dotenv": "^18.0.10",
     "jsonwebtoken": "^9.0.3"
   }
