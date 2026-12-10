@@ -1,6 +1,7 @@
 import { useRef, useState, useEffect, useMemo } from "react";
 import { blankInvoice, generateNextInvoiceNumber } from "../data/invoices";
 import { money, moneyExact, formatIndianNumber } from "./InvoiceTable";
+import LoadingState from "./LoadingState";
 import {
   CalendarIcon,
   PlusIcon,
@@ -737,6 +738,8 @@ const StatusSelect = ({
   );
 };
 
+const SAVING_LOADER_DELAY_MS = 250;
+
 export default function InvoiceForm({
   onSave,
   onBack,
@@ -750,9 +753,24 @@ export default function InvoiceForm({
   );
   const [activeDragIndex, setActiveDragIndex] = useState(null);
   const [dragOffsetY, setDragOffsetY] = useState(0);
+  const [isSaving, setIsSaving] = useState(false);
+  const [showSavingLoader, setShowSavingLoader] = useState(false);
   const tableBodyRef = useRef(null);
   const dragInfoRef = useRef(null);
   const formRef = useRef(null);
+  const savingTimerRef = useRef(null);
+  const isMountedRef = useRef(true);
+
+  useEffect(() => {
+    isMountedRef.current = true;
+    return () => {
+      isMountedRef.current = false;
+      if (savingTimerRef.current) {
+        window.clearTimeout(savingTimerRef.current);
+        savingTimerRef.current = null;
+      }
+    };
+  }, []);
 
   useEffect(() => {
     if (!initialInvoice) {
@@ -963,8 +981,15 @@ export default function InvoiceForm({
 
   return (
     <section className="page form-page">
+      {showSavingLoader && (
+        <LoadingState
+          overlay
+          label={initialInvoice ? "Updating invoice..." : "Saving invoice..."}
+          description="This is taking a little longer than usual. Please wait while your invoice is saved."
+        />
+      )}
       <div className="page-nav-back">
-        <button className="back" onClick={onBack}>
+        <button type="button" className="back" onClick={onBack} disabled={isSaving}>
           <BackIcon size={16} />
           <span>Back</span>
         </button>
@@ -974,8 +999,9 @@ export default function InvoiceForm({
       <form
         ref={formRef}
         noValidate
-        onSubmit={(e) => {
+        onSubmit={async (e) => {
           e.preventDefault();
+          if (isSaving) return;
 
           // 1. Validate From details
           const fromName = String(invoice.from?.name || "").trim();
@@ -1252,27 +1278,46 @@ export default function InvoiceForm({
             return;
           }
 
-          onSave({
-            ...invoice,
-            from: {
-              ...invoice.from,
-              name: capitalizeWords(invoice.from?.name || ""),
-            },
-            billedTo: {
-              ...invoice.billedTo,
-              name: capitalizeWords(invoice.billedTo?.name || ""),
-            },
-            items: invoice.items.map((item) => ({
-              ...item,
-              unitPrice: Number(
-                String(item.unitPrice || "").replace(/,/g, "") || 0,
-              ),
-              quantity: Number(
-                String(item.quantity || "").replace(/,/g, "") || 0,
-              ),
-              tax: Math.min(40, Math.max(0, Number(item.tax || 0))),
-            })),
-          });
+          setIsSaving(true);
+          // Only display the full-screen saving loader if the request takes noticeable time
+          savingTimerRef.current = window.setTimeout(() => {
+            if (isMountedRef.current) {
+              setShowSavingLoader(true);
+            }
+          }, SAVING_LOADER_DELAY_MS);
+
+          try {
+            await onSave({
+              ...invoice,
+              from: {
+                ...invoice.from,
+                name: capitalizeWords(invoice.from?.name || ""),
+              },
+              billedTo: {
+                ...invoice.billedTo,
+                name: capitalizeWords(invoice.billedTo?.name || ""),
+              },
+              items: invoice.items.map((item) => ({
+                ...item,
+                unitPrice: Number(
+                  String(item.unitPrice || "").replace(/,/g, "") || 0,
+                ),
+                quantity: Number(
+                  String(item.quantity || "").replace(/,/g, "") || 0,
+                ),
+                tax: Math.min(40, Math.max(0, Number(item.tax || 0))),
+              })),
+            });
+          } finally {
+            if (savingTimerRef.current) {
+              window.clearTimeout(savingTimerRef.current);
+              savingTimerRef.current = null;
+            }
+            if (isMountedRef.current) {
+              setIsSaving(false);
+              setShowSavingLoader(false);
+            }
+          }
         }}
       >
         <section className="form-card">
@@ -1710,11 +1755,27 @@ export default function InvoiceForm({
                 </div>
               </div>
               <div className="form-actions">
-                <button className="primary submit-invoice-btn" type="submit">
-                  <SaveIcon size={17} />
-                  <span>
-                    {initialInvoice ? "Save Changes" : "Save Invoice"}
-                  </span>
+                <button
+                  className="primary submit-invoice-btn"
+                  type="submit"
+                  disabled={isSaving}
+                  aria-busy={isSaving}
+                >
+                  {isSaving ? (
+                    <>
+                      <span className="btn-spinner" aria-hidden="true" />
+                      <span>
+                        {initialInvoice ? "Saving Changes..." : "Saving Invoice..."}
+                      </span>
+                    </>
+                  ) : (
+                    <>
+                      <SaveIcon size={17} />
+                      <span>
+                        {initialInvoice ? "Save Changes" : "Save Invoice"}
+                      </span>
+                    </>
+                  )}
                 </button>
               </div>
             </div>

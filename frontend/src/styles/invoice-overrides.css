@@ -931,15 +931,15 @@ input[type="number"] {
   transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-.form-actions .primary:hover,
-.submit-invoice-btn:hover {
+.form-actions .primary:hover:not(:disabled),
+.submit-invoice-btn:hover:not(:disabled) {
   transform: translateY(-2px);
   box-shadow: 0 6px 20px rgba(37, 99, 235, 0.45);
   background: linear-gradient(135deg, #1d4ed8 0%, #1e40af 100%);
 }
 
-.form-actions .primary:active,
-.submit-invoice-btn:active {
+.form-actions .primary:active:not(:disabled),
+.submit-invoice-btn:active:not(:disabled) {
   transform: translateY(0);
 }
 
@@ -3002,6 +3002,7 @@ input[type="number"] {
   .detail-actions,
   .toast,
   .modal-backdrop,
+  .saving-loading-backdrop,
   .history-toolbar,
   .stats-grid {
     display: none !important;

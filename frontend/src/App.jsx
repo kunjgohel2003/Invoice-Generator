@@ -8,7 +8,7 @@ import {
   useParams,
   useLocation,
 } from "react-router-dom";
-import { Sidebar, ConfirmDialog, InvoiceForm, Toast } from "./components";
+import { Sidebar, ConfirmDialog, InvoiceForm, Toast, LoadingState } from "./components";
 import { Dashboard, History, InvoiceDetail, Auth, Profile } from "./routes";
 import { generateNextInvoiceNumber } from "./data/invoices";
 import { invoiceApi } from "./api";
@@ -35,14 +35,11 @@ function ScrollToTop() {
 
 function InvoiceLoadingState({ label = "Loading invoice..." }) {
   return (
-    <div className="invoices-loading-state detail-loading" role="status" aria-live="polite">
-      <div className="loading-orbit" aria-hidden="true">
-        <span className="loading-ring loading-ring-outer" />
-        <span className="loading-ring loading-ring-inner" />
-      </div>
-      <h3>{label}</h3>
-      <p>Fetching your invoice records from the server</p>
-    </div>
+    <LoadingState
+      card
+      label={label}
+      description="Fetching your invoice records from the server"
+    />
   );
 }
 
@@ -74,7 +71,9 @@ function CreateInvoiceRoute({ invoices, saveInvoice, notify, currentUser, isLoad
       }
       onSave={async (form) => {
         const savedId = await saveInvoice(form, editingInvoice);
-        navigate(`/invoice/${savedId}`);
+        if (savedId) {
+          navigate(`/invoice/${savedId}`);
+        }
       }}
       onNotify={notify}
     />
@@ -196,12 +195,12 @@ function AppRoutes({
       notify(
         wasEditing ? "Invoice edited successfully" : "Invoice saved successfully",
       );
+      return id;
     } catch (err) {
       notify("Error saving invoice to database", "error");
       console.error(err);
+      return null;
     }
-
-    return id;
   };
 
   return (

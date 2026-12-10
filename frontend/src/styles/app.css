@@ -1355,6 +1355,29 @@ a {
   animation: fadeIn 0.2s ease-out;
 }
 
+.saving-loading-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.55);
+  backdrop-filter: blur(4px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  z-index: 1100;
+  animation: fadeIn 0.18s ease-out;
+}
+
+.saving-loading-card {
+  width: min(380px, 100%);
+  padding: 36px 28px;
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 20px;
+  box-shadow: 0 24px 48px -12px rgba(15, 23, 42, 0.28);
+  animation: fadeIn 0.2s ease-out;
+}
+
 .loading-orbit {
   position: relative;
   width: 48px;

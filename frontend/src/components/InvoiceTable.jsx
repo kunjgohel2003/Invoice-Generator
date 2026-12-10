@@ -85,6 +85,7 @@ import {
   ChevronDownIcon,
   CheckIcon,
 } from "./Icons";
+import LoadingState from "./LoadingState";
 
 function StatusBadge({ invoice, onStatusChange, isLastRow = false }) {
   const [open, setOpen] = useState(false);
@@ -218,14 +219,10 @@ export default function InvoiceTable({
 
   if (isLoading && !invoices.length) {
     return (
-      <div className="invoices-loading-state" role="status" aria-live="polite">
-        <div className="loading-orbit" aria-hidden="true">
-          <span className="loading-ring loading-ring-outer" />
-          <span className="loading-ring loading-ring-inner" />
-        </div>
-        <h3>Loading invoices...</h3>
-        <p>Fetching your invoice records from the server</p>
-      </div>
+      <LoadingState
+        label="Loading invoices..."
+        description="Fetching your invoice records from the server"
+      />
     );
   }
 
